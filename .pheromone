@@ -2,21 +2,21 @@
   "swarmConfig": {
     "pheromoneFile": ".pheromone",
     "evaporationRates": {
-      "default": 0.1, // Default decay factor per cycle/time unit if not category-specific
-      "state": 0.02,  // State signals might decay very slowly or not at all if they represent stable facts
+      "default": 0.1,
+      "state": 0.02,
       "need": 0.08,
       "problem": 0.05,
-      "priority": 0.04, // Priority signals might also decay once acted upon or become stale
-      "dependency": 0.01, // Dependencies are facts, decay very slowly or not until resolved
-      "anticipatory": 0.15 // Anticipatory signals should decay relatively quickly if not acted upon
+      "priority": 0.04,
+      "dependency": 0.01,
+      "anticipatory": 0.15
     },
     "explorationRate": 0.03,
-    "signalPruneThreshold": 0.1, // Signals with strength below this are removed
+    "signalPruneThreshold": 0.1,
     "signalAmplification": {
-      "repeatedSignalBoost": 1.5, // Multiplier for existing signal strength on repeat
-      "maxAmplification": 5.0     // Cap on amplification
+      "repeatedSignalBoost": 1.5,
+      "maxAmplification": 5.0
     },
-    "signalCategories": { // For Meta-Orchestrator to categorize signals
+    "signalCategories": {
       "state": ["project_state_new_blueprint_available", "project_state_existing_codebase_loaded", "project_initialization_complete", "framework_scaffolding_complete", "test_plan_complete_for_feature_X", "tests_implemented_for_feature_X", "coding_complete_for_feature_X", "integration_complete_for_features_XYZ", "system_validation_complete", "comprehension_complete_for_area_Z", "research_phase_A_complete", "feature_overview_spec_created", "architecture_defined_for_module_X", "devops_build_system_initialized", "devops_ci_pipeline_stub_created", "devops_config_management_initialized", "framework_boilerplate_created", "debug_fix_proposed_for_feature_X", "debug_analysis_complete_for_feature_X", "feature_code_merged_successfully", "security_review_passed_for_module", "module_performance_optimized", "documentation_updated_for_feature_X", "firecrawl_action_successful", "deployment_successful_to_env", "iac_apply_successful", "ci_pipeline_triggered", "coding_attempt_complete_for_feature", "reproducing_test_created_for_bug", "integration_step_successful_for_feature_X"],
       "need": ["project_initialization_needed", "framework_scaffolding_needed", "feature_definition_complete_for_X", "test_planning_needed_for_feature_X", "test_implementation_needed_for_feature_X", "coding_needed_for_feature_X", "integration_needed_for_features_XYZ", "system_validation_needed", "comprehension_needed_for_area_Z"],
       "problem": ["critical_bug_in_feature_X", "system_level_bug_detected", "integration_conflict_on_merge_ABC", "security_vulnerability_found_in_M", "performance_bottleneck_in_N", "problem_research_blocker_identified", "critical_issue_hinted_in_comprehension", "mcp_tool_execution_failed", "firecrawl_action_partial_failure", "deployment_failed_to_env", "feature_test_run_failed", "coding_attempt_resulted_in_test_failure", "performance_optimization_ineffective_or_problematic"],
@@ -24,7 +24,7 @@
       "dependency": ["feature_X_depends_on_feature_Y", "component_A_depends_on_component_B"],
       "anticipatory": ["anticipate_integration_soon_for_feature_X", "anticipate_coding_soon_for_feature_X", "anticipate_testing_soon_for_feature_Y"]
     },
-    "signalPriorities": { // Base multipliers for effective strength calculation by Meta-Orchestrator
+    "signalPriorities": {
       "default": 1.0,
       "critical_bug_in_feature_X": 2.5,
       "system_level_bug_detected": 3.0,
@@ -40,29 +40,29 @@
     "dependencySignals": {
       "featureDependencies": true,
       "componentDependencies": true,
-      "criticalPathTracking": true // Meta-O might use this for more advanced planning
+      "criticalPathTracking": true
     },
     "conflictResolution": {
-      "strategy": "highest_priority_first", // Meta-O uses this strategy
-      "tiebreakers": ["signal_strength", "signal_age", "minimal_context_switching"] // In order of preference
+      "strategy": "highest_priority_first",
+      "tiebreakers": ["signal_strength", "signal_age", "minimal_context_switching"]
     },
     "anticipatorySignals": {
       "enabled": true,
-      "lookAheadSteps": 2, // Conceptual look-ahead for Meta-O to generate anticipatory signals
-      "threshold": 0.7    // Strength threshold for related signals to trigger anticipation
+      "lookAheadSteps": 2,
+      "threshold": 0.7
     },
     "analyticsTracking": {
       "enabled": true,
-      "historyLength": 20, // Meta-O keeps this many past signal states (or cycles) for analytics
+      "historyLength": 20,
       "bottleneckDetection": true,
       "oscillationDetection": true
     },
-    "emergencyThresholds": { // Problem signal strengths that trigger emergency handling by Meta-O
+    "emergencyThresholds": {
       "security_vulnerability_found_in_M": 7.0,
       "critical_bug_in_feature_X": 8.0,
       "system_level_bug_detected": 9.0
     },
-    "recruitmentThresholds": { // Problem signal strengths for Meta-O to consider specific escalations/recruitments
+    "recruitmentThresholds": {
       "Debugger_Targeted": {
         "critical_bug_in_feature_X": 6.0,
         "system_level_bug_detected": 8.0
@@ -77,7 +77,7 @@
         "integration_conflict_on_merge_ABC": 5.5
       }
     },
-    "signalTypes": [ // Comprehensive list for Meta-O validation & worker reference
+    "signalTypes": [
       "project_state_new_blueprint_available", "project_state_existing_codebase_loaded",
       "project_initialization_needed", "project_initialization_complete",
       "framework_scaffolding_needed", "framework_scaffolding_complete",
@@ -98,7 +98,7 @@
       "anticipate_integration_soon_for_feature_X", "anticipate_coding_soon_for_feature_X", "anticipate_testing_soon_for_feature_Y",
       "research_phase_A_complete", "problem_research_blocker_identified",
       "feature_overview_spec_created", "architecture_defined_for_module_X",
-      "devops_build_system_initialized", "devops_ci_pipeline_stub_created", "devops_config_management_initialized", "devops_devops_foundations_setup_complete", // Generic from worker
+      "devops_build_system_initialized", "devops_ci_pipeline_stub_created", "devops_config_management_initialized", "devops_devops_foundations_setup_complete",
       "framework_boilerplate_created",
       "debug_fix_proposed_for_feature_X", "debug_analysis_complete_for_feature_X",
       "documentation_updated_for_feature_X", "major_documentation_milestone_reached",
@@ -106,31 +106,162 @@
       "deployment_successful_to_env", "deployment_failed_to_env", "iac_apply_successful", "ci_pipeline_triggered",
       "reproducing_test_created_for_bug", "feature_test_run_failed"
     ]
-  }
+  },
   "signals": [
-    // Example initial signal (Meta-Orchestrator might create this on first run if user provides a new blueprint)
-    // {
-    //   "id": "signal_12345_init",
-    //   "type": "project_state_new_blueprint_available",
-    //   "target": "my_new_project_id_or_path",
-    //   "strength": 10.0,
-    //   "category": "state",
-    //   "timestamp_created": "2025-05-07T10:00:00Z",
-    //   "last_updated_timestamp": "2025-05-07T10:00:00Z",
-    //   "message": "Initial blueprint provided by user.",
-    //   "data": { "blueprint_path": "/path/to/user/blueprint.md" }
-    // },
-    // {
-    //   "id": "signal_12346_init_need",
-    //   "type": "project_initialization_needed",
-    //   "target": "my_new_project_id_or_path",
-    //   "strength": 5.0, // Initial strength for a new need
-    //   "category": "need",
-    //   "timestamp_created": "2025-05-07T10:00:00Z",
-    //   "last_updated_timestamp": "2025-05-07T10:00:00Z",
-    //   "message": "Project initialization is required for the new blueprint."
-    // }
-  // The 'signals' array will be populated and managed by the Meta-Orchestrator.
-  // It will usually start empty, and Meta-O adds initial signals based on user input.
-    ]
-  }
+    {
+      "id": "signal_scribe_20250508165115_01",
+      "signalType": "project_initialization_complete",
+      "target": "Sheets to Gmail Automation Project",
+      "category": "state",
+      "strength": 10.0,
+      "message": "Project initialization task for 'Sheets to Gmail Automation Project' is complete. Research, feature specs, and high-level architecture are defined.",
+      "data": {
+        "blueprintPath": "MyProject_Blueprint.md",
+        "researchSummaryPath": "research/05_final_report/01_executive_summary.md",
+        "featureSpecs": {
+          "Backend Contact Sync Workflow": "docs/specs/Backend_Contact_Sync_Workflow_overview.md",
+          "Frontend Dashboard": "docs/specs/Frontend_Dashboard_overview.md"
+        },
+        "architectureDocs": {
+          "BackendContactSyncModule": "docs/architecture/BackendContactSyncModule_architecture.md",
+          "FrontendDashboardModule": "docs/architecture/FrontendDashboardModule_architecture.md"
+        },
+        "identifiedFeatures": ["Backend Contact Sync Workflow", "Frontend Dashboard"]
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_02",
+      "signalType": "feature_overview_spec_created",
+      "target": "Backend Contact Sync Workflow",
+      "category": "state",
+      "strength": 10.0,
+      "message": "Feature overview specification created for 'Backend Contact Sync Workflow'.",
+      "data": {
+        "specPath": "docs/specs/Backend_Contact_Sync_Workflow_overview.md",
+        "relatedArchitectureDoc": "docs/architecture/BackendContactSyncModule_architecture.md"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_03",
+      "signalType": "feature_overview_spec_created",
+      "target": "Frontend Dashboard",
+      "category": "state",
+      "strength": 10.0,
+      "message": "Feature overview specification created for 'Frontend Dashboard'.",
+      "data": {
+        "specPath": "docs/specs/Frontend_Dashboard_overview.md",
+        "relatedArchitectureDoc": "docs/architecture/FrontendDashboardModule_architecture.md"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_04",
+      "signalType": "architecture_defined_for_module_X",
+      "target": "BackendContactSyncModule",
+      "category": "state",
+      "strength": 10.0,
+      "message": "High-level architecture defined for 'BackendContactSyncModule'.",
+      "data": {
+        "architectureDocPath": "docs/architecture/BackendContactSyncModule_architecture.md",
+        "relatedFeatureSpec": "docs/specs/Backend_Contact_Sync_Workflow_overview.md"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_05",
+      "signalType": "architecture_defined_for_module_X",
+      "target": "FrontendDashboardModule",
+      "category": "state",
+      "strength": 10.0,
+      "message": "High-level architecture defined for 'FrontendDashboardModule'.",
+      "data": {
+        "architectureDocPath": "docs/architecture/FrontendDashboardModule_architecture.md",
+        "relatedFeatureSpec": "docs/specs/Frontend_Dashboard_overview.md"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_06",
+      "signalType": "feature_X_depends_on_feature_Y",
+      "target": "FrontendDashboardModule",
+      "category": "dependency",
+      "strength": 10.0,
+      "message": "Feature 'FrontendDashboardModule' depends on 'BackendContactSyncModule'.",
+      "data": {
+        "dependentFeature": "FrontendDashboardModule",
+        "dependencyFeature": "BackendContactSyncModule",
+        "reason": "Frontend dashboard displays and controls data managed by the backend sync workflow."
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_07",
+      "signalType": "framework_scaffolding_needed",
+      "target": "Sheets to Gmail Automation Project",
+      "category": "need",
+      "strength": 7.0,
+      "message": "Framework scaffolding is needed for the 'Sheets to Gmail Automation Project' (Typescript, Next.js for backend/frontend).",
+      "data": {
+        "projectTarget": "Sheets to Gmail Automation Project",
+        "technologies": ["Typescript", "Next.js (backend)", "Next.js (frontend)"],
+        "reason": "Project initialization complete, next step is to set up the project structure and base framework."
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_08",
+      "signalType": "test_planning_needed_for_feature_X",
+      "target": "Backend Contact Sync Workflow",
+      "category": "need",
+      "strength": 6.0,
+      "message": "Test planning is needed for the 'Backend Contact Sync Workflow' feature.",
+      "data": {
+        "featureName": "Backend Contact Sync Workflow",
+        "featureSpecPath": "docs/specs/Backend_Contact_Sync_Workflow_overview.md",
+        "architectureDocPath": "docs/architecture/BackendContactSyncModule_architecture.md"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_09",
+      "signalType": "test_planning_needed_for_feature_X",
+      "target": "Frontend Dashboard",
+      "category": "need",
+      "strength": 6.0,
+      "message": "Test planning is needed for the 'Frontend Dashboard' feature.",
+      "data": {
+        "featureName": "Frontend Dashboard",
+        "featureSpecPath": "docs/specs/Frontend_Dashboard_overview.md",
+        "architectureDocPath": "docs/architecture/FrontendDashboardModule_architecture.md"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    },
+    {
+      "id": "signal_scribe_20250508165115_10",
+      "signalType": "research_phase_A_complete",
+      "target": "Technical Feasibility for Sheets to Gmail Automation",
+      "category": "state",
+      "strength": 10.0,
+      "message": "Research phase 'Investigate technical feasibility...' completed. Outputs in research/ directory.",
+      "data": {
+        "researchGoal": "Investigate technical feasibility, best practices, and potential challenges for building an automation workflow that syncs contacts from Google Sheets to Gmail. The system will use Typescript, Next.js for both backend (workflow) and frontend (dashboard with metrics, workflow control, and Google SSO). Specifically, research Google Sheets API, Gmail API, and Google SSO integration with Next.js.",
+        "executiveSummaryPath": "research/05_final_report/01_executive_summary.md",
+        "knowledgeGapsPath": "research/03_analysis/03_knowledge_gaps.md",
+        "researchDirectory": "research/"
+      },
+      "timestamp_created": "2025-05-08T16:51:15Z",
+      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+    }
+  ]
+}

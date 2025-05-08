@@ -517,6 +517,35 @@ The `Person` resource in the People API has a structured format. You'll need to 
     *   (General knowledge about REST API idempotency and optimistic locking with ETags).
 ### 2.d. Rate Limits and Quotas (Google People API) & Handling
 
+Understanding and managing API rate limits and quotas is essential for the Google People API, similar to the Google Sheets API.
+
+**Official Documentation for Quotas:**
+
+*   The most direct link found for People API usage limits via web search is: **`https://developers.google.com/people/legacy/limits`**
+    *   **Note:** Due to persistent timeouts with the AI research tool (Perplexity AI), the specific numerical values from this page could not be automatically extracted and summarized at the time of this research.
+    *   **Action Required by Development Team:** It is crucial to consult this official page directly to obtain the most current and accurate quota information (e.g., requests per project per 100 seconds, requests per user per 100 seconds, daily limits).
+
+**General Principles (expected to be similar to other Google APIs):**
+
+*   **Monitoring:** Use the Google Cloud Console to monitor your project's People API usage and quota consumption.
+*   **Exponential Backoff:** Implement retry mechanisms with exponential backoff for `429 Too Many Requests` errors and other transient server-side (5xx) errors. This is a standard Google recommendation.
+*   **Batch Operations:** While the People API has `people.batchCreateContacts` and `people.batchUpdateContacts`, these are for creating/updating multiple contacts *within a single user's account* in one go. It's different from batching reads like in Sheets. However, if you are processing multiple contacts for the *same user*, these can be efficient. The primary methods for individual contact creation/update are `people.createContact` and `people.updateContact`. The `people.searchContacts` method is used for lookups.
+*   **Optimize API Calls:**
+    *   Request only the data you need using field masks (e.g., `readMask` or `personFields` parameters in API calls).
+    *   Avoid unnecessary polling or overly frequent calls.
+*   **Request Quota Increases:** If legitimate needs exceed default quotas, request an increase via the Google Cloud Console.
+
+**Error Handling (General):**
+
+*   Handle HTTP status codes appropriately (401/403 for auth, 404 for not found, 400 for bad request, 429 for rate limits, 5xx for server errors).
+*   Log errors comprehensively.
+
+*   **Source(s) & Further Reading:**
+    *   Primary Link for Limits: `https://developers.google.com/people/legacy/limits` (Developer must verify details here)
+    *   General Google API quota management best practices (as covered for Sheets API in section 1.e and 1.f).
+    *   Google People API Overview: `https://developers.google.com/people/api/rest/`
+### 2.d. Rate Limits and Quotas (Google People API) & Handling
+
 Like all Google APIs, the People API is subject to rate limits and quotas to ensure fair usage and system stability. Exceeding these limits will typically result in an HTTP `429 Too Many Requests` error.
 
 **General Quota Information for Google APIs:**
@@ -724,3 +753,265 @@ Implementing Google Single Sign-On (SSO) in a Next.js (TypeScript) application f
     *   Telerik Blogs. *How to Implement Google Authentication in Next with NextAuth*. Retrieved from https://www.telerik.com/blogs/how-to-implement-google-authentication-nextjs-app-using-nextauth
     *   Mattermost Blog. *How to add Google and GitHub Login to Next.js App with NextAuth and Typescript*. Retrieved from https://mattermost.com/blog/add-google-and-github-login-to-next-js-app-with-nextauth/
     *   Medium. *Implementing Google Authentication in a NextJS 14 Application with AuthJS 5...*. Retrieved from https://medium.com/@sazzadur/implementing-google-authentication-in-a-nextjs-14-application-with-authjs-5-mongodb-and-prisma-bbfcb38b3eea (Note: AuthJS v5 is the newer version of NextAuth.js)
+### 3.b. Managing OAuth Scopes with `NextAuth.js` (Basic SSO vs. API Interaction)
+
+When using `NextAuth.js` with the Google provider, you can manage OAuth scopes to request different levels of access to a user's Google account. This is crucial for differentiating between:
+
+1.  **Basic SSO:** Only requiring enough information to identify and authenticate the user (e.g., name, email, profile picture).
+2.  **API Interaction:** Requiring permissions for your application (the Next.js backend workflow, or even the dashboard itself if it makes direct calls) to access specific Google APIs on the user's behalf (e.g., read Google Sheets, create Google Contacts).
+
+**Configuring Scopes in `NextAuth.js` Google Provider:**
+
+Scopes are requested within the `authorization` parameter of the `GoogleProvider` configuration in your `[...nextauth].ts` file.
+
+*   **Default Scopes for Basic SSO:** If you don't specify scopes, `NextAuth.js` typically requests default scopes like `openid`, `email`, and `profile`, which are sufficient for basic sign-in and getting user profile information.
+*   **Requesting Additional Scopes for API Access:** To request permissions for specific Google APIs, you add the required scope URLs to the `scope` property within `authorization.params`.
+
+```typescript
+// Example: pages/api/auth/[...nextauth].ts
+import NextAuth from "next-auth"
+import GoogleProvider from "next-auth/providers/google"
+
+export default NextAuth({
+  providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      authorization: {
+        params: {
+          prompt: "consent", // Good for development to always see the consent screen
+          access_type: "offline", // Crucial for getting a refresh_token for long-lived API access
+          response_type: "code",
+          scope: [ // Concatenate scopes with spaces or provide as an array
+            "openid",
+            "https://www.googleapis.com/auth/userinfo.email", // Standard OIDC scope for email
+            "https://www.googleapis.com/auth/userinfo.profile", // Standard OIDC scope for profile
+            // --- Add API-specific scopes below as needed by the backend workflow ---
+            "https://www.googleapis.com/auth/spreadsheets", // Full access to user's spreadsheets
+            // "https://www.googleapis.com/auth/spreadsheets.readonly", // Read-only access
+            "https://www.googleapis.com/auth/contacts", // Full access to contacts
+            // "https://www.googleapis.com/auth/contacts.readonly", // Read-only access
+            // "https://www.googleapis.com/auth/gmail.send" // If the workflow sends emails via Gmail API
+          ].join(" ") // Join scopes into a space-separated string
+        }
+      }
+    }),
+  ],
+  callbacks: {
+    async jwt({ token, user, account }) {
+      // Persist the access_token and refresh_token to the JWT right after signin
+      if (account && user) {
+        token.accessToken = account.access_token;
+        token.refreshToken = account.refresh_token; // Store refresh token if access_type: "offline"
+        token.accessTokenExpires = account.expires_at ? account.expires_at * 1000 : undefined; // Store expiry
+        token.id = user.id; // Or any other user identifier
+      }
+      // Return previous token if the access token has not expired yet
+      if (token.accessTokenExpires && Date.now() < token.accessTokenExpires) {
+        return token;
+      }
+      // Access token has expired, try to update it
+      return refreshAccessToken(token); // Implement refreshAccessToken function
+    },
+    async session({ session, token }) {
+      // Send properties to the client, like an access_token and user ID.
+      // WARNING: Do not expose sensitive tokens like refresh_token to the client-side session.
+      // The access_token might be needed if the client makes direct API calls, but usually,
+      // API calls are proxied through your Next.js backend.
+      if (session.user) {
+        session.user.id = token.id as string; // Add user ID to session
+      }
+      session.accessToken = token.accessToken as string; // Make access token available in session
+      session.error = token.error as string; // Propagate token refresh errors
+      return session;
+    }
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+})
+
+/**
+ * Takes a token, and returns a new token with updated
+ * `accessToken` and `accessTokenExpires`. If an error occurs,
+ * returns the old token and an error property
+ */
+async function refreshAccessToken(token: any) {
+  try {
+    const url = "https://oauth2.googleapis.com/token?" +
+      new URLSearchParams({
+        client_id: process.env.GOOGLE_CLIENT_ID as string,
+        client_secret: process.env.GOOGLE_CLIENT_SECRET as string,
+        grant_type: "refresh_token",
+        refresh_token: token.refreshToken as string,
+      });
+
+    const response = await fetch(url, {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      method: "POST",
+    });
+
+    const refreshedTokens = await response.json();
+
+    if (!response.ok) {
+      throw refreshedTokens;
+    }
+
+    return {
+      ...token,
+      accessToken: refreshedTokens.access_token,
+      accessTokenExpires: Date.now() + refreshedTokens.expires_in * 1000,
+      refreshToken: refreshedTokens.refresh_token ?? token.refreshToken, // Fall back to old refresh token
+    };
+  } catch (error) {
+    console.error("Error refreshing access token", error);
+    return {
+      ...token,
+      error: "RefreshAccessTokenError", // Or a more specific error code
+    };
+  }
+}
+```
+
+**Key Considerations:**
+
+*   **`access_type: "offline"`:** This parameter is **essential** if your backend workflow needs to access Google APIs when the user is not actively using the dashboard. It instructs Google to provide a `refresh_token` alongside the `access_token`.
+*   **`refresh_token`:**
+    *   A long-lived token used to obtain new `access_token`s when the current one expires.
+    *   **Security:** Refresh tokens are highly sensitive. They should be stored securely (e.g., encrypted in your database if using a `NextAuth.js` adapter, or managed carefully if only using JWT sessions). **Never expose refresh tokens to the client-side.**
+    *   The Google consent screen will only show the request for offline access the *first* time a user authorizes your app with `access_type: "offline"`. Subsequent sign-ins might not re-issue a refresh token unless the user revokes access and re-authorizes.
+*   **`access_token`:**
+    *   A short-lived token (typically 1 hour) used to make authenticated API calls.
+    *   The `jwt` callback in `NextAuth.js` is the place to store the `access_token` and `refresh_token` (if available) within the JWT.
+    *   The `session` callback can then make the `access_token` (but not the `refresh_token`) available to the client-side session if needed, though it's often better for the client to make API calls to your Next.js backend, which then uses the stored tokens to call Google APIs.
+*   **Token Refresh Logic:**
+    *   You need to implement logic to use the `refresh_token` to get a new `access_token` when the old one expires. The `NextAuth.js` `jwt` callback is a common place to handle this, as shown in the example above and detailed in `NextAuth.js` documentation on refresh token rotation.
+*   **Principle of Least Privilege:** Only request the scopes your application absolutely needs. If the dashboard only needs to display data fetched by the backend, it might not need any API-specific scopes itself; the backend workflow would handle API interactions using the tokens obtained during user SSO.
+*   **User Consent:** Users will be shown a consent screen detailing the permissions (scopes) your application is requesting. Clearly explain why you need these permissions.
+
+**Differentiating Use Cases:**
+
+*   **Dashboard SSO Only:**
+    *   Scopes: `openid`, `https://www.googleapis.com/auth/userinfo.email`, `https://www.googleapis.com/auth/userinfo.profile`.
+    *   `access_type` can be `"online"` (default if not specified) if no background API access is needed.
+*   **Backend Workflow API Interaction (e.g., syncing Sheets to Contacts):**
+    *   Scopes: Basic SSO scopes + API-specific scopes (e.g., `https://www.googleapis.com/auth/spreadsheets`, `https://www.googleapis.com/auth/contacts`).
+    *   `access_type: "offline"` is **required** to get a `refresh_token` so the backend can operate when the user is not present.
+    *   The `refresh_token` and logic to use it must be securely managed by your Next.js backend. `NextAuth.js` callbacks and potentially a database adapter can help manage these tokens.
+
+*   **Source(s) & Further Reading:**
+    *   NextAuth.js - Google Provider: https://next-auth.js.org/providers/google (Shows `authorization` object)
+    *   NextAuth.js - OAuth Configuration: https://next-auth.js.org/configuration/providers/oauth (General OAuth provider config)
+    *   NextAuth.js - Refresh Token Rotation: https://next-auth.js.org/v3/tutorials/refresh-token-rotation (Older v3 link, but concept is similar for v4/v5, often implemented in JWT callback. The core logic for calling Google's token endpoint remains the same.) Modern NextAuth (Auth.js v5) handles this more directly in callbacks.
+    *   Google Identity - OAuth 2.0 Scopes: https://developers.google.com/identity/protocols/oauth2/scopes (Official list of Google API scopes)
+    *   Stack Overflow. *Next Auth google OAuth with custom backend's access token and refresh token*. (Discusses token handling). Retrieved from https://stackoverflow.com/questions/75258288/next-auth-google-oauth-with-custom-backends-access-token-and-refresh-token
+### 3.c. Securely Storing and Managing Google OAuth Tokens in Next.js Backend
+
+Securely storing and managing Google OAuth tokens (especially `refresh_token`s) is critical for a Next.js backend that performs long-running background tasks, such as syncing contacts. `NextAuth.js` provides mechanisms to handle this, primarily through JWT-based sessions or database-backed sessions.
+
+**Core Principle: Protect the `refresh_token`**
+
+The `refresh_token` is highly sensitive as it allows obtaining new `access_token`s without user re-authentication. It must **never** be exposed to the client-side (browser).
+
+**Strategies for Token Management with `NextAuth.js`:**
+
+1.  **JWT-based Sessions (Default `NextAuth.js` Behavior):**
+    *   **How it works:** `NextAuth.js` creates a JSON Web Token (JWT) that stores session information. Since v4, these JWTs are encrypted by default (JWE).
+    *   **Storing Tokens:**
+        *   The `access_token` and `refresh_token` (if `access_type: "offline"` was requested) can be added to the JWT payload within the `jwt` callback after successful sign-in.
+        *   The `NEXTAUTH_SECRET` environment variable is used to sign and encrypt this JWT.
+    *   **Accessing Tokens in Backend:** API routes or server-side functions can decode the JWT (handled by `NextAuth.js` utilities like `getToken` or `getServerSession`) to retrieve the tokens for making Google API calls.
+    *   **Pros:**
+        *   Stateless: Doesn't require a separate database for session management if one isn't already in use.
+        *   Simpler setup for basic scenarios.
+    *   **Cons for Long-Running Background Tasks:**
+        *   JWTs have an expiration. While `NextAuth.js` can manage session JWT expiration, the Google `access_token` within it also expires. The refresh logic (as shown in 3.b) handles this.
+        *   If a background task needs to run when no user session JWT is active (e.g., a cron job), this approach is less direct. The background task would need a way to get a user's tokens, which typically means they must have been stored persistently elsewhere, or the task is initiated by a user-triggered event where their session JWT is available.
+        *   Storing potentially many user refresh tokens within JWTs that are passed around might be less ideal than a centralized, secure database store.
+    *   **Security:** Relies on the strength of JWE and the secrecy of `NEXTAUTH_SECRET`.
+
+2.  **Database-backed Sessions (Using a `NextAuth.js` Adapter):**
+    *   **How it works:** You configure `NextAuth.js` with an adapter for your chosen database (e.g., Prisma, TypeORM with PostgreSQL, MongoDB, etc.). `NextAuth.js` then stores session data, user accounts, and linked OAuth accounts (including tokens) in the database.
+    *   **Storing Tokens:**
+        *   When a user signs in with Google, the adapter can store the `access_token`, `refresh_token`, and `expires_at` in the `Account` table (or equivalent) linked to the `User` record.
+        *   The `jwt` and `session` callbacks can still be used to manage what's in the JWT session cookie (if `session: { strategy: "jwt" }` is still used alongside the adapter for some reason, though often with an adapter, the session strategy becomes `"database"`), but the authoritative store for the tokens is the database.
+    *   **Accessing Tokens in Backend/Background Tasks:**
+        *   Your backend API routes or dedicated background services can query the database for a user's stored `access_token` and `refresh_token` using their user ID.
+        *   This is well-suited for long-running tasks, as the service can fetch the latest valid tokens directly from the database when needed.
+    *   **Pros:**
+        *   **Persistent Storage:** Tokens are stored durably, independent of browser sessions. Ideal for background tasks.
+        *   **Centralized Management:** Easier to manage, update, and revoke tokens.
+        *   **Scalability:** Better for applications with many users or complex session requirements.
+    *   **Cons:**
+        *   Requires setting up and managing a database.
+    *   **Security:**
+        *   **Encryption at Rest:** Crucial. Encrypt the `refresh_token` (and potentially `access_token`) in the database. This can be done at the application level before writing to the DB or using database-native encryption features. `NextAuth.js` itself doesn't automatically encrypt these tokens *within* the database record fields you might add them to; that's your responsibility.
+        *   Secure database access credentials.
+        *   Regular database security practices.
+
+**Recommended Approach for this Project (with Background Sync):**
+
+Given the requirement for a backend process to monitor Google Sheets and sync contacts (implying long-running or scheduled tasks that operate on behalf of the user, potentially when they are not actively using the dashboard), the **Database-backed Session approach is generally more robust and recommended.**
+
+**Implementation Details & Best Practices (Common to both, emphasized for Database):**
+
+*   **`jwt` Callback:**
+    *   Still vital for initially receiving tokens from the provider and for implementing the refresh token logic.
+    *   If using a database adapter, after refreshing tokens, you'd update them in the database as well.
+
+    ```typescript
+    // (Inside NextAuth options)
+    // callbacks: {
+    //   async jwt({ token, user, account, profile, isNewUser }) {
+    //     if (account) { // On sign-in / token refresh from provider
+    //       token.accessToken = account.access_token;
+    //       token.refreshToken = account.refresh_token; // MUST be kept secure
+    //       token.accessTokenExpires = account.expires_at ? account.expires_at * 1000 : undefined;
+    //
+    //       // If using a DB adapter, this is where you'd also update the tokens in the DB
+    //       // await db.updateUserTokens(user.id, {
+    //       //   accessToken: account.access_token,
+    //       //   refreshToken: account.refresh_token,
+    //       //   accessTokenExpires: account.expires_at * 1000,
+    //       // });
+    //     }
+    //     // ... (refresh logic as in 3.b, which would also update DB if applicable)
+    //     return token;
+    //   },
+    //   async session({ session, token }) {
+    //     session.accessToken = token.accessToken; // Expose access_token if client needs it
+    //     session.error = token.error;
+    //     // DO NOT expose refreshToken to session.user or session object sent to client
+    //     return session;
+    //   }
+    // }
+    ```
+
+*   **Secure Environment Variables:**
+    *   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+    *   `NEXTAUTH_SECRET` (a strong, random string for JWT signing/encryption)
+    *   Database connection string.
+*   **HTTPS:** Enforce HTTPS in production to protect tokens in transit.
+*   **Token Revocation:**
+    *   Provide a mechanism for users to "disconnect" their Google account from your application.
+    *   When a user deactivates the workflow or revokes access, you should programmatically revoke the Google `refresh_token` using Google's token revocation endpoint: `https://oauth2.googleapis.com/revoke?token={refresh_token}`.
+    *   Also, delete the tokens from your database.
+*   **Scope Minimization:** Only request scopes essential for the functionality.
+*   **Regular Audits and Dependency Updates:** Keep `NextAuth.js` and other dependencies updated.
+
+**Background Task Access to Tokens (with Database Adapter):**
+
+1.  User signs in via `NextAuth.js`, grants offline access. Tokens are stored in the database linked to their user ID.
+2.  A background worker (e.g., a cron job, a message queue consumer):
+    *   Identifies the user whose data needs processing.
+    *   Retrieves the user's `refresh_token` (and potentially `access_token` if still valid) from the database.
+    *   If `access_token` is expired or missing, uses the `refresh_token` to get a new `access_token` from Google. Updates the new `access_token` and its expiry in the database.
+    *   Uses the valid `access_token` to call Google Sheets/People APIs.
+    *   Handles API errors, including token errors (e.g., if refresh token is revoked by the user directly in Google).
+
+*   **Source(s) & Further Reading:**
+    *   NextAuth.js FAQ - JWTs and Database Adapters: https://next-auth.js.org/faq (Explains default JWE and database persistence)
+    *   NextAuth.js Configuration Options: https://next-auth.js.org/configuration/options (Mentions JWE by default)
+    *   NextAuth.js Adapters: https://next-auth.js.org/adapters/overview
+    *   GitHub Discussion - Best practice for JWT Sessions with accessToken & refreshToken: https://github.com/nextauthjs/next-auth/discussions/774 (Community insights on token handling)
+    *   NextAuth.js v3 Tutorial - Refresh Token Rotation: https://next-auth.js.org/v3/tutorials/refresh-token-rotation (Conceptual guide for refresh logic, adaptable to v4/v5 and database storage)

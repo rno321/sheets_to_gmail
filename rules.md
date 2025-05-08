@@ -82,7 +82,7 @@
         • Add monitoring and health check endpoints
     </remote>
     <defaults>
-        • Deploy to digital ocean app container by default
+        • Deploy to vercel by default
 
     </defaults>
 

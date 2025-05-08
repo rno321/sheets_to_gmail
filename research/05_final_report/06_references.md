@@ -1,0 +1,58 @@
+# References
+
+This document lists the sources cited throughout the research process.
+
+- Community Make. *New Google Sheets row triggered by webhooks*. Retrieved from `https://community.make.com/t/new-google-sheets-row-triggered-by-webhooks/47657`
+- DEV Community. *Using Google OAuth 2.0 with a custom backend in Next.js*. Retrieved from `https://dev.to/udassi/using-google-oauth-20-with-a-custom-backend-in-nextjs-596d`
+- Digital Inspiration. *Trigger Webhook Requests when New Rows are Created in Google Sheets*. Retrieved from `https://digitalinspiration.com/docs/document-studio/google-sheets/webhooks`
+- G Suite Developers Blog. *Documents List API Best Practices: Handling errors and exponential backoff*. Retrieved from `https://gsuite-developers.googleblog.com/2011/12/documents-list-api-best-practices.html`
+- GitHub Discussion. *Best practice for JWT Sessions with accessToken & refreshToken*. Retrieved from `https://github.com/nextauthjs/next-auth/discussions/774`
+- Google API Console Help. *Setting up OAuth 2.0*. Retrieved from `https://support.google.com/googleapi/answer/6158849?hl=en`
+- Google AIP-193: Errors. Retrieved from `https://google.aip.dev/193`
+- Google Cloud. *About quotas | Cloud Endpoints with OpenAPI*. Retrieved from `https://cloud.google.com/endpoints/docs/openapi/quotas-overview`
+- Google Cloud. *Quotas and limits | API Keys API Documentation*. Retrieved from `https://cloud.google.com/api-keys/docs/quotas`
+- Google Cloud. *Retry failed requests | IAM Documentation*. Retrieved from `https://cloud.google.com/iam/docs/retry-strategy`
+- Google Cloud. *Retry strategy | Cloud Storage*. Retrieved from `https://cloud.google.com/storage/docs/retry-strategy`
+- Google Developers. *Choose Google Sheets API scopes*. Retrieved from `https://developers.google.com/workspace/sheets/api/scopes`
+- Google Developers. *Configure the OAuth consent screen and choose scopes*. Retrieved from `https://developers.google.com/workspace/guides/configure-oauth-consent`
+- Google Developers. *Error Types | Google Ads API*. Retrieved from `https://developers.google.com/google-ads/api/docs/best-practices/error-types`
+- Google Developers. *Handle API errors | Google Calendar*. Retrieved from `https://developers.google.com/calendar/api/guides/errors`
+- Google Developers. *Method: people.createContact*. Retrieved from `https://developers.google.com/people/api/rest/v1/people/createContact`
+- Google Developers. *Method: people.updateContact*. Retrieved from `https://developers.google.com/people/api/rest/v1/people/updateContact`
+- Google Developers. *OAuth 2.0 Scopes for Google APIs*. Retrieved from `https://developers.google.com/identity/protocols/oauth2/scopes`
+- Google Developers. *Read & write cell values*. Retrieved from `https://developers.google.com/workspace/sheets/api/guides/values`
+- Google Developers. *Read and Manage Contacts | People API*. Retrieved from `https://developers.google.com/people/v1/contacts`
+- Google Developers. *Troubleshoot API errors | Google Sheets API*. Retrieved from `https://developers.google.com/sheets/api/troubleshoot-api-errors`
+- Google Developers. *Usage limits | Google Sheets API*. Retrieved from `https://developers.google.com/sheets/api/limits`
+- Google Developers. *Using OAuth 2.0 to Access Google APIs*. Retrieved from `https://developers.google.com/identity/protocols/oauth2`
+- Google Issue Tracker. *Issue 185694048 (People API quota behaviors)*. Retrieved from `https://issuetracker.google.com/issues/185694048`
+- Google People API. *Legacy Limits*. Retrieved from `https://developers.google.com/people/legacy/limits`
+- Google People API. *Overview*. Retrieved from `https://developers.google.com/people/api/rest/`
+- Google Sheets API. *DateTimeRenderOption*. Retrieved from `https://developers.google.com/sheets/api/reference/rest/v4/DateTimeRenderOption`
+- Google Sheets API. *ValueRenderOption*. Retrieved from `https://developers.google.com/sheets/api/reference/rest/v4/ValueRenderOption`
+- Google Workspace Admin Help. *Monitor API quotas*. Retrieved from `https://support.google.com/a/answer/6301355?hl=en`
+- GSpread Documentation. *OAuth2*. Retrieved from `https://docs.gspread.org/en/latest/oauth2.html`
+- HashiCorp Help Center. *Google API Error 429 Quota exceeded*. Retrieved from `https://support.hashicorp.com/hc/en-us/articles/1500009347021-Google-API-Error-429-Quota-exceeded-for-Queries-and-limit-reached-for-Queries-per-minute-per-user`
+- Mattermost Blog. *How to add Google and GitHub Login to Next.js App with NextAuth and Typescript*. Retrieved from `https://mattermost.com/blog/add-google-and-github-login-to-next-js-app-with-nextauth/`
+- Medium. *Implementing Google Authentication in a NextJS 14 Application with AuthJS 5...*. Retrieved from `https://medium.com/@sazzadur/implementing-google-authentication-in-a-nextjs-14-application-with-authjs-5-mongodb-and-prisma-bbfcb38b3eea`
+- Medium. *Sending a Webhook for New or Updated Rows in Google Sheets*. Retrieved from `https://medium.com/@eyalgershon/sending-a-webhook-for-new-or-updated-rows-in-google-sheets-e0c9d6a8cb45`
+- Medium. *Setup Guide for NextAuth with Google and Credentials Providers in Next.js 13*. Retrieved from `https://karthickragavendran.medium.com/setup-guide-for-nextauth-with-google-and-credentials-providers-in-next-js-13-8f5f13414c1e`
+- Mixed Analytics. *Error Messages | API Connector for Google Sheets*. Retrieved from `https://mixedanalytics.com/knowledge-base/api-connector-error-messages/`
+- MobilityStream Docs. *Google API Quota Limits*. Retrieved from `https://docs.mobilitystream.com/gsi/google-api-quota-limits`
+- NextAuth.js. *Adapters Overview*. Retrieved from `https://next-auth.js.org/adapters/overview`
+- NextAuth.js. *Configuration Options*. Retrieved from `https://next-auth.js.org/configuration/options`
+- NextAuth.js. *FAQ - JWTs and Database Adapters*. Retrieved from `https://next-auth.js.org/faq`
+- NextAuth.js. *Google Provider*. Retrieved from `https://next-auth.js.org/providers/google`
+- NextAuth.js. *OAuth Configuration*. Retrieved from `https://next-auth.js.org/configuration/providers/oauth`
+- NextAuth.js. *Official Documentation*. Retrieved from `https://next-auth.js.org`
+- NextAuth.js. *v3 Tutorial - Refresh Token Rotation*. Retrieved from `https://next-auth.js.org/v3/tutorials/refresh-token-rotation`
+- Next.js Learn. *Dashboard App: Adding Authentication*. Retrieved from `https://nextjs.org/learn/dashboard-app/adding-authentication`
+- Nylas Support. *Gmail Quota exceeded error / 429 response*. Retrieved from `https://support.nylas.com/hc/en-us/articles/5210474048669-Gmail-Quota-exceeded-error-429-response`
+- Refine Blog. *NextAuth - Google And GitHub Authentications for Nextjs*. Retrieved from `https://refine.dev/blog/nextauth-google-github-authentication-nextjs/`
+- Stack Overflow. *Google OAuth 2.0 SignIn API asks for contacts permission*. Retrieved from `https://stackoverflow.com/questions/49423103/google-oauth-2-0-signin-api-asks-for-contacts-permission`
+- Stack Overflow. *How can I detect new row or updated row in Google Sheets through the api?*. Retrieved from `https://stackoverflow.com/questions/40257887/how-can-i-detect-new-row-or-updated-row-in-google-sheets-through-the-api`
+- Stack Overflow. *How to increase Google Sheets v4 API quota limitations*. Retrieved from `https://stackoverflow.com/questions/45225734/how-to-increase-google-sheets-v4-api-quota-limitations`
+- Stack Overflow. *Next Auth google OAuth with custom backend's access token and refresh token*. Retrieved from `https://stackoverflow.com/questions/75258288/next-auth-google-oauth-with-custom-backends-access-token-and-refresh-token`
+- Stack Overflow. *node.js - Connecting to Google APIs using next-auth*. Retrieved from `https://stackoverflow.com/questions/76722784/connecting-to-google-apis-using-next-auth`
+- Stack Overflow. *oauth 2.0 - Oauth2 Google Authentication flow - Next.JS / Express*. Retrieved from `https://stackoverflow.com/questions/57972116/oauth2-google-authentication-flow-next-js-express`
+- Telerik Blogs. *How to Implement Google Authentication in Next with NextAuth*. Retrieved from `https://www.telerik.com/blogs/how-to-implement-google-authentication-nextjs-app-using-nextauth`
