@@ -104,7 +104,8 @@
       "documentation_updated_for_feature_X", "major_documentation_milestone_reached",
       "mcp_tool_execution_failed", "firecrawl_action_successful", "firecrawl_action_partial_failure",
       "deployment_successful_to_env", "deployment_failed_to_env", "iac_apply_successful", "ci_pipeline_triggered",
-      "reproducing_test_created_for_bug", "feature_test_run_failed"
+      "reproducing_test_created_for_bug", "feature_test_run_failed",
+      "need"
     ]
   },
   "signals": [
@@ -113,7 +114,7 @@
       "signalType": "project_initialization_complete",
       "target": "Sheets to Gmail Automation Project",
       "category": "state",
-      "strength": 10.0,
+      "strength": 9.60204,
       "message": "Project initialization task for 'Sheets to Gmail Automation Project' is complete. Research, feature specs, and high-level architecture are defined.",
       "data": {
         "blueprintPath": "MyProject_Blueprint.md",
@@ -129,70 +130,70 @@
         "identifiedFeatures": ["Backend Contact Sync Workflow", "Frontend Dashboard"]
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_02",
       "signalType": "feature_overview_spec_created",
       "target": "Backend Contact Sync Workflow",
       "category": "state",
-      "strength": 10.0,
+      "strength": 9.60204,
       "message": "Feature overview specification created for 'Backend Contact Sync Workflow'.",
       "data": {
         "specPath": "docs/specs/Backend_Contact_Sync_Workflow_overview.md",
         "relatedArchitectureDoc": "docs/architecture/BackendContactSyncModule_architecture.md"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_03",
       "signalType": "feature_overview_spec_created",
       "target": "Frontend Dashboard",
       "category": "state",
-      "strength": 10.0,
+      "strength": 9.60204,
       "message": "Feature overview specification created for 'Frontend Dashboard'.",
       "data": {
         "specPath": "docs/specs/Frontend_Dashboard_overview.md",
         "relatedArchitectureDoc": "docs/architecture/FrontendDashboardModule_architecture.md"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_04",
       "signalType": "architecture_defined_for_module_X",
       "target": "BackendContactSyncModule",
       "category": "state",
-      "strength": 10.0,
+      "strength": 9.60204,
       "message": "High-level architecture defined for 'BackendContactSyncModule'.",
       "data": {
         "architectureDocPath": "docs/architecture/BackendContactSyncModule_architecture.md",
         "relatedFeatureSpec": "docs/specs/Backend_Contact_Sync_Workflow_overview.md"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_05",
       "signalType": "architecture_defined_for_module_X",
       "target": "FrontendDashboardModule",
       "category": "state",
-      "strength": 10.0,
+      "strength": 9.60204,
       "message": "High-level architecture defined for 'FrontendDashboardModule'.",
       "data": {
         "architectureDocPath": "docs/architecture/FrontendDashboardModule_architecture.md",
         "relatedFeatureSpec": "docs/specs/Frontend_Dashboard_overview.md"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_06",
       "signalType": "feature_X_depends_on_feature_Y",
       "target": "FrontendDashboardModule",
       "category": "dependency",
-      "strength": 10.0,
+      "strength": 9.80001,
       "message": "Feature 'FrontendDashboardModule' depends on 'BackendContactSyncModule'.",
       "data": {
         "dependentFeature": "FrontendDashboardModule",
@@ -200,14 +201,14 @@
         "reason": "Frontend dashboard displays and controls data managed by the backend sync workflow."
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_07",
       "signalType": "framework_scaffolding_needed",
       "target": "Sheets to Gmail Automation Project",
       "category": "need",
-      "strength": 7.0,
+      "strength": 5.91928,
       "message": "Framework scaffolding is needed for the 'Sheets to Gmail Automation Project' (Typescript, Next.js for backend/frontend).",
       "data": {
         "projectTarget": "Sheets to Gmail Automation Project",
@@ -215,14 +216,14 @@
         "reason": "Project initialization complete, next step is to set up the project structure and base framework."
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_08",
       "signalType": "test_planning_needed_for_feature_X",
       "target": "Backend Contact Sync Workflow",
       "category": "need",
-      "strength": 6.0,
+      "strength": 5.0738,
       "message": "Test planning is needed for the 'Backend Contact Sync Workflow' feature.",
       "data": {
         "featureName": "Backend Contact Sync Workflow",
@@ -230,14 +231,14 @@
         "architectureDocPath": "docs/architecture/BackendContactSyncModule_architecture.md"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_09",
       "signalType": "test_planning_needed_for_feature_X",
       "target": "Frontend Dashboard",
       "category": "need",
-      "strength": 6.0,
+      "strength": 5.0738,
       "message": "Test planning is needed for the 'Frontend Dashboard' feature.",
       "data": {
         "featureName": "Frontend Dashboard",
@@ -245,14 +246,14 @@
         "architectureDocPath": "docs/architecture/FrontendDashboardModule_architecture.md"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
     },
     {
       "id": "signal_scribe_20250508165115_10",
       "signalType": "research_phase_A_complete",
       "target": "Technical Feasibility for Sheets to Gmail Automation",
       "category": "state",
-      "strength": 10.0,
+      "strength": 9.60204,
       "message": "Research phase 'Investigate technical feasibility...' completed. Outputs in research/ directory.",
       "data": {
         "researchGoal": "Investigate technical feasibility, best practices, and potential challenges for building an automation workflow that syncs contacts from Google Sheets to Gmail. The system will use Typescript, Next.js for both backend (workflow) and frontend (dashboard with metrics, workflow control, and Google SSO). Specifically, research Google Sheets API, Gmail API, and Google SSO integration with Next.js.",
@@ -261,7 +262,146 @@
         "researchDirectory": "research/"
       },
       "timestamp_created": "2025-05-08T16:51:15Z",
-      "last_updated_timestamp": "2025-05-08T16:51:15Z"
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509135600_01",
+      "signalType": "framework_scaffolding_complete",
+      "target": "sheets_to_gmail",
+      "category": "state",
+      "strength": 9.79804,
+      "message": "Framework scaffolding for 'sheets_to_gmail' project is complete. Includes DevOps foundations, Next.js/TypeScript boilerplate, and test harness setup. :BaseScaffoldComplete.",
+      "data": {
+        "reportPath": "docs/Framework_Scaffold_Report.md",
+        "techStack": ["TypeScript", "Next.js", "Tailwind CSS", "Jest", "React Testing Library"],
+        "status": ":BaseScaffoldComplete",
+        "summarySource": "Incoming_task_Orchestrator_Summary_Text_Optional from Framework Scaffolding Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T13:56:00Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509135600_02",
+      "signalType": "devops_devops_foundations_setup_complete",
+      "target": "sheets_to_gmail",
+      "category": "state",
+      "strength": 8.81804,
+      "message": "DevOps foundations (Git, Node.js, TS, ESLint, Prettier, CI stub) established for 'sheets_to_gmail'.",
+      "data": {
+        "ciWorkflowPath": ".github/workflows/main.yml",
+        "configs": ["tsconfig.json", ".eslintrc.js", ".prettierrc.js"],
+        "summarySource": "Incoming_task_Orchestrator_Summary_Text_Optional from Framework Scaffolding Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T13:56:00Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509135600_03",
+      "signalType": "framework_boilerplate_created",
+      "target": "sheets_to_gmail",
+      "category": "state",
+      "strength": 8.81804,
+      "message": "Next.js, TypeScript, Tailwind CSS boilerplate and project structure created for 'sheets_to_gmail'.",
+      "data": {
+        "coreLibraries": ["Next.js", "React", "Tailwind CSS"],
+        "directoryStructure": ["src/pages", "src/components", "src/lib", "src/styles", "public"],
+        "summarySource": "Incoming_task_Orchestrator_Summary_Text_Optional from Framework Scaffolding Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T13:56:00Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509135600_04",
+      "signalType": "tests_implemented_for_feature_X",
+      "target": "sheets_to_gmail - Test Harness",
+      "category": "state",
+      "strength": 7.83804,
+      "message": "Test harness (Jest, React Testing Library) setup and initial test stubs created for 'sheets_to_gmail'.",
+      "data": {
+        "testingFrameworks": ["Jest", "React Testing Library"],
+        "stubPaths": [
+          "src/lib/contactSync.test.ts",
+          "src/pages/api/syncContacts.test.ts",
+          "src/components/Dashboard.test.tsx",
+          "src/components/GoogleAuthButton.test.tsx",
+          "src/pages/index.test.tsx"
+        ],
+        "summarySource": "Incoming_task_Orchestrator_Summary_Text_Optional from Framework Scaffolding Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T13:56:00Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509141206_01",
+      "signalType": "test_plan_complete_for_feature_X",
+      "target": "Backend Contact Sync Workflow",
+      "category": "state",
+      "strength": 8.82,
+      "message": "Test plan for feature 'Backend Contact Sync Workflow' is complete, detailing 43 positive, 24 negative, and 4 boundary tests.",
+      "data": {
+        "featureName": "Backend Contact Sync Workflow",
+        "testPlanPath": "docs/testplans/Backend_Contact_Sync_Workflow_testplan.md",
+        "positiveTests": 43,
+        "negativeTests": 24,
+        "boundaryTests": 4,
+        "sourceSummary": "Incoming_task_Orchestrator_Summary_Text_Optional from Test Spec & Gen Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T14:12:06Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509141206_02",
+      "signalType": "tests_implemented_for_feature_X",
+      "target": "Backend Contact Sync Workflow - /api/workflow/contact-sync/activate",
+      "category": "state",
+      "strength": 6.86,
+      "message": "Partial test implementation for 'Backend Contact Sync Workflow': Unit tests for '/api/workflow/contact-sync/activate' endpoint are complete.",
+      "data": {
+        "featureName": "Backend Contact Sync Workflow",
+        "endpointTested": "/api/workflow/contact-sync/activate",
+        "testFilePath": "src/pages/api/workflow/contact-sync/activate.test.ts",
+        "status": "partial_feature_coverage_endpoint_covered",
+        "mockStrategyUsed": true,
+        "supportingFiles": ["src/lib/workflowManager.ts", "src/pages/api/workflow/contact-sync/activate.ts"],
+        "sourceSummary": "Incoming_task_Orchestrator_Summary_Text_Optional from Test Spec & Gen Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T14:12:06Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509141206_03",
+      "signalType": "test_implementation_needed_for_feature_X",
+      "target": "Backend Contact Sync Workflow - Remaining Components",
+      "category": "need",
+      "strength": 7.82,
+      "message": "Further test implementation is critically needed for 'Backend Contact Sync Workflow' beyond the '/api/workflow/contact-sync/activate' endpoint. Test coverage is currently partial.",
+      "data": {
+        "featureName": "Backend Contact Sync Workflow",
+        "reason": "Overall test code implementation for 'Backend Contact Sync Workflow' is partial due to operational context window limits during previous task. Substantial test development is still required for other API endpoints and workflow components as detailed in the test plan and @Tester_TDD_Master's report.",
+        "testPlanPath": "docs/testplans/Backend_Contact_Sync_Workflow_testplan.md",
+        "status": "partial_TestReadiness",
+        "sourceSummary": "Incoming_task_Orchestrator_Summary_Text_Optional from Test Spec & Gen Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T14:12:06Z",
+      "last_updated_timestamp": "2025-05-09T14:12:06Z"
+    },
+    {
+      "id": "signal_scribe_20250509142019_01",
+      "signalType": "devops_config_management_initialized",
+      "target": "sheets_to_gmail - Project Dependencies",
+      "category": "state",
+      "strength": 8.82,
+      "message": "Project dependencies for 'sheets_to_gmail - Project Dependencies' successfully installed (npm install). Resolves CR 'signal_scribe_20250509135600_05'.",
+      "data": {
+        "resolvedSignalId": "signal_scribe_20250509135600_05",
+        "changeRequest": "signal_scribe_20250509135600_05",
+        "status": "completed_successfully",
+        "actionTaken": "npm install executed by user as confirmed in summary",
+        "projectRoot": "/home/rno321/repos/autoflows/generated_projects/sheets_to_gmail",
+        "sourceSummary": "Incoming_task_Orchestrator_Summary_Text_Optional from Refinement & Maintenance Orchestrator"
+      },
+      "timestamp_created": "2025-05-09T14:20:19Z",
+      "last_updated_timestamp": "2025-05-09T14:20:19Z"
     }
   ]
 }
