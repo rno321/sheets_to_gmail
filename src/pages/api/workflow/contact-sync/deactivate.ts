@@ -9,7 +9,7 @@ export default async function handler(
   if (req.method === 'POST') {
     try {
       const workflow = getWorkflowInstance(); // Get the singleton instance
-      const result = workflow.deactivate(); // Call deactivate
+      const result = await workflow.deactivate(); // Await the async call
 
       if (result.success) {
         // TC_API_005 (P): Verify response indicates success.

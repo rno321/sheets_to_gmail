@@ -18,8 +18,15 @@ export default function handler(
 ) {
   if (req.method === 'GET') {
     const workflow = getWorkflowInstance();
-    const currentStatus = workflow.getStatus(); // This returns { status: 'active' | 'inactive', ... }
-    res.status(200).json(currentStatus as WorkflowStatusData); // Cast to include 'error' possibility, though GET won't produce it here
+    const workflowStatus = workflow.getStatus();
+    // Map the fields from WorkflowOperationalStatus to WorkflowStatusData
+    const responseData: WorkflowStatusData = {
+      status: workflowStatus.status,
+      lastSyncTimestamp: workflowStatus.lastSyncTimestamp,
+      contactsProcessedLastRun: workflowStatus.contactsProcessed, // Map contactsProcessed to contactsProcessedLastRun
+      errorCount: workflowStatus.errorsEncountered, // Map errorsEncountered to errorCount
+    };
+    res.status(200).json(responseData);
   } else {
     res.setHeader('Allow', ['GET']);
     // Ensure the error response conforms to WorkflowStatusData
