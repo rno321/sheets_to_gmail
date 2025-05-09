@@ -1,6 +1,7 @@
 // src/pages/api/workflow/contact-sync/status.ts
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getWorkflowInstance } from '../../../../lib/workflowManager';
+import { logger } from '../../../../lib/logger';
 
 // This type should align with what getWorkflowInstance().getStatus() returns
 // and also accommodate error responses from this handler.
@@ -17,16 +18,24 @@ export default function handler(
   res: NextApiResponse<WorkflowStatusData>
 ) {
   if (req.method === 'GET') {
-    const workflow = getWorkflowInstance();
-    const workflowStatus = workflow.getStatus();
-    // Map the fields from WorkflowOperationalStatus to WorkflowStatusData
-    const responseData: WorkflowStatusData = {
-      status: workflowStatus.status,
-      lastSyncTimestamp: workflowStatus.lastSyncTimestamp,
-      contactsProcessedLastRun: workflowStatus.contactsProcessed, // Map contactsProcessed to contactsProcessedLastRun
-      errorCount: workflowStatus.errorsEncountered, // Map errorsEncountered to errorCount
-    };
-    res.status(200).json(responseData);
+    try {
+      const workflow = getWorkflowInstance();
+      const workflowStatus = workflow.getStatus();
+      // Map the fields from WorkflowOperationalStatus to WorkflowStatusData
+      const responseData: WorkflowStatusData = {
+        status: workflowStatus.status,
+        lastSyncTimestamp: workflowStatus.lastSyncTimestamp,
+        contactsProcessedLastRun: workflowStatus.contactsProcessed, // Map contactsProcessed to contactsProcessedLastRun
+        errorCount: workflowStatus.errorsEncountered, // Map errorsEncountered to errorCount
+      };
+      res.status(200).json(responseData);
+    } catch (error) {
+      logger.error('Error fetching workflow status:', error);
+      res.status(500).json({
+        status: 'error',
+        message: 'An unexpected error occurred while fetching workflow status.',
+      });
+    }
   } else {
     res.setHeader('Allow', ['GET']);
     // Ensure the error response conforms to WorkflowStatusData
